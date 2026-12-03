@@ -1,0 +1,19 @@
+
+=== POINT UPDATE BENCHMARK ===
+Brute Force: 0.1506 ms
+Prefix Sum: 19.9703 ms
+Fenwick Tree: 0.1237 ms
+Segment Tree: 1.4839 ms
+
+=== MAXIMUM PROFIT BENCHMARK ===
+Brute Force: 144.3659 ms
+Linear: 0.1246 ms
+Segment Tree: 0.0107 ms
+
+=== DATASET SIZE COMPARISON ===
+Size       Brute Force     Prefix Sum      Fenwick Tree    Segment Tree   
+100        0.3352          0.0360          0.1957          0.7098         
+500        0.7805          0.0317          0.1051          0.7862         
+1000       1.7671          0.0330          0.0718          0.6618         
+2000       3.7869          0.0170          0.1077          0.7677         
+2512       4.7192          0.0173          0.0693          0.8086         

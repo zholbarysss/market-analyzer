@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Market Window Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <span>CSS 222 — Algorithms</span>
+        <h1>Market Window Analyzer</h1>
+        <p>Stock market analysis using efficient data structures</p>
+    </header>
+    <main>
+        <section class="panel">
+            <h2>Market Selection</h2>
+            <div class="controls">
+                <label>Company
+                  <select id="symbol">
+    <option value="AAPL">Apple </option>
+    <option value="MSFT">Microsoft </option>
+    <option value="NVDA">NVIDIA </option>
+    <option value="TSLA">Tesla </option>
+    <option value="GOOGL">Google </option>
+</select>
+                </label>
+                <label>Start Date
+                    <input type="date" id="start">
+                </label>
+                <label>End Date
+                    <input type="date" id="end">
+                </label>
+                <button onclick="analyze()">Analyze</button>
+            </div>
+            <p id="records"></p>
+            <p id="status"></p>
+        </section>
+        <div class="cards">
+            <div class="card">Minimum<h2 id="min">—</h2></div>
+            <div class="card">Maximum<h2 id="max">—</h2></div>
+            <div class="card">Average<h2 id="average">—</h2></div>
+            <div class="card">Total Sum<h2 id="sum">—</h2></div>
+            <div class="card">Maximum Profit<h2 id="profit">—</h2></div>
+        </div>
+        <section class="panel">
+            <h2>Historical Stock Prices</h2>
+            <div class="chart"><canvas id="priceChart"></canvas></div>
+        </section>
+        <section class="panel">
+            <h2>Point Update</h2>
+            <div class="controls">
+                <label>Date<input type="date" id="updateDate"></label>
+                <label>New Price<input type="number" id="newPrice" min="0.01" step="0.01"></label>
+                <button onclick="updatePrice()">Update Price</button>
+                <button class="secondary" onclick="resetPrices()">Reset</button>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Algorithm Performance</h2>
+            <p>Execution time for 10,000 identical range sum queries.</p>
+            <button onclick="benchmark()">Run Benchmark</button>
+            <div class="chart"><canvas id="benchmarkChart"></canvas></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Build</th>
+                        <th>Query</th>
+                        <th>Update</th>
+                        <th>Space</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Brute Force</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(n)</td></tr>
+                    <tr><td>Prefix Sum</td><td>O(n)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+                    <tr><td>Fenwick Tree</td><td>O(n log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td></tr>
+                    <tr><td>Segment Tree</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+<script src="script.js"></script>
+</html>
